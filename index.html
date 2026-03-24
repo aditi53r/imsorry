@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>I’M SORRY 🥺</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html{scroll-behavior:smooth;}
+
+body{
+margin:0;
+font-family:'Comic Sans MS',cursive;
+text-align:center;
+color:#ff4d6d;
+background: radial-gradient(circle at 50% 50%, #ffe0e9, #fff0f5);
+overflow-x:hidden;
+}
+
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+background: linear-gradient(90deg,#ff8fa3,#ff4d6d);
+padding:12px 0;
+z-index:2000;
+}
+
+.navbar button{
+margin:0 6px;
+padding:10px 16px;
+border:none;
+background:white;
+color:#ff4d6d;
+border-radius:20px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.container{
+max-width:700px;
+margin:100px auto;
+}
+
+.section{
+display:none;
+background:white;
+padding:30px;
+margin:20px;
+border-radius:20px;
+}
+
+.section.active{display:block;}
+
+button{
+padding:12px 22px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin:10px;
+}
+
+#yes{background:#ff4d6d;color:white;}
+#no{background:#444;color:white;position:absolute;}
+
+.hugBtn{
+background:#ff85a2;
+color:white;
+font-size:18px;
+}
+
+/* 💗 hearts */
+.cursorHeart{
+position:absolute;
+pointer-events:none;
+animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+0%{opacity:1;transform:translateY(0);}
+100%{opacity:0;transform:translateY(-150px);}
+}
+
+/* progress */
+.progressBox{
+width:80%;
+max-width:300px;
+height:10px;
+background:#ffd6e0;
+margin:20px auto;
+border-radius:10px;
+overflow:hidden;
+}
+
+.progress{
+height:100%;
+width:0%;
+background:#ff4d6d;
+transition:0.1s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<button onclick="showSection('home')">Home</button>
+<button onclick="showSection('explain')">iloveyouu</button>
+<button onclick="showSection('question')">Forgive?</button>
+<button onclick="showSection('hug')">still angry? 🤗</button>
+<button onclick="showSection('loveTest')">love test 😏</button>
+</div>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home" class="section active">
+<h1>hey… 🥺</h1>
+<p id="type"></p>
+</div>
+
+<!-- EXPLAIN -->
+<div id="explain" class="section">
+<h2>please understand 💭</h2>
+<p>
+you matter to me… a lotttttt 💗<br><br>
+i didn’t mean to sleep like that 🥺<br><br>
+i’ll make sure it doesn’t happen again 💖
+</p>
+</div>
+
+<!-- QUESTION -->
+<div id="question" class="section">
+<h2>will you forgive me? 🥺</h2>
+<button id="yes" onclick="yes()">okay ❤️</button>
+<button id="no" onmouseover="run()">no 😭</button>
+<p id="res"></p>
+</div>
+
+<!-- HUG -->
+<div id="hug" class="section">
+<h2>sending you a big hug 🤗💗</h2>
+<p>click below if you still love me thoda sa 🥺</p>
+<button class="hugBtn" onclick="hug()">Send Hug 🤗</button>
+<p id="hugText"></p>
+</div>
+
+<!-- LOVE TEST -->
+<div id="loveTest" class="section">
+<h2>see… you still love me 🥺💗</h2>
+<p>hold the button… let’s test it 😏</p>
+
+<button id="holdBtn"
+onmousedown="startHold()"
+onmouseup="endHold()"
+ontouchstart="startHold()"
+ontouchend="endHold()">
+hold to prove it 🤗
+</button>
+
+<div class="progressBox">
+<div class="progress" id="bar"></div>
+</div>
+
+<p id="status"></p>
+<p id="result"></p>
+
+<button onclick="showPhoto()" id="backBtn" style="display:none;">
+go back to me now 🥺💗
+</button>
+
+</div>
+
+<!-- FINAL PHOTO -->
+<div id="finalPhoto" class="section">
+<h2>come here… 🥺💗</h2>
+
+<img src="website.jpg"
+style="width:220px; border-radius:20px; margin-top:20px; box-shadow:0 10px 20px rgba(0,0,0,0.2);">
+
+<p style="margin-top:15px;">see… i’m right here 💗</p>
+
+<button onclick="showSection('home')">start again 😏</button>
+</div>
+
+</div>
+
+<script>
+
+function showSection(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+
+/* typing */
+let text="i’m sorry for last night… you deserved a goodnight from me 🥺💗";
+let i=0;
+
+function type(){
+if(i<text.length){
+document.getElementById("type").innerHTML+=text[i];
+i++;
+setTimeout(type,50);
+}
+}
+type();
+
+/* yes */
+function yes(){
+document.getElementById("res").innerHTML=
+"hehe knew it 😌💗 no ka option tha hi nahi 😂";
+}
+
+/* run */
+function run(){
+let btn=document.getElementById("no");
+btn.style.left=Math.random()*300+"px";
+btn.style.top=Math.random()*300+"px";
+}
+
+/* hug */
+function hug(){
+document.getElementById("hugText").innerHTML=
+"idhar aao 🥺🤗 chhodungi nahi ab 💗";
+
+for(let i=0;i<180;i++){
+let h=document.createElement("div");
+h.className="cursorHeart";
+h.innerHTML=["💖","💗","💘","💝"][Math.floor(Math.random()*4)];
+
+h.style.left=Math.random()*window.innerWidth+"px";
+h.style.top=Math.random()*window.innerHeight+"px";
+h.style.fontSize=(Math.random()*25 + 15)+"px";
+h.style.animationDuration=(Math.random()*1 + 1)+"s";
+
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),2000);
+}
+}
+
+/* cursor hearts */
+document.addEventListener("mousemove", function(e){
+let h=document.createElement("div");
+h.className="cursorHeart";
+h.innerHTML="💗";
+
+h.style.left=e.pageX+"px";
+h.style.top=e.pageY+"px";
+h.style.fontSize="18px";
+h.style.animationDuration="1.5s";
+
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1500);
+});
+
+/* love test */
+let holdInterval;
+let progress=0;
+
+function startHold(){
+progress=0;
+
+holdInterval=setInterval(()=>{
+progress+=2;
+
+document.getElementById("bar").style.width=progress+"%";
+
+let btn=document.getElementById("holdBtn");
+btn.style.transform="scale("+(1+progress/200)+")";
+
+let h=document.createElement("div");
+h.className="cursorHeart";
+h.innerHTML="💗";
+h.style.left=Math.random()*window.innerWidth+"px";
+h.style.top=Math.random()*window.innerHeight+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),2000);
+
+if(progress<40){
+document.getElementById("status").innerHTML="hmm… not convinced 😌";
+}
+else if(progress<80){
+document.getElementById("status").innerHTML="almost there… 😏";
+}
+else{
+document.getElementById("status").innerHTML="okay okay I see it 🥺💗";
+}
+
+if(progress>=100){
+clearInterval(holdInterval);
+
+document.getElementById("result").innerHTML=
+"hehe caught you 😌💗<br>see… you still love me";
+
+document.getElementById("backBtn").style.display="inline-block";
+}
+
+},100);
+}
+
+function endHold(){
+clearInterval(holdInterval);
+}
+
+/* photo */
+function showPhoto(){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById("finalPhoto").classList.add('active');
+window.scrollTo(0,0);
+}
+
+</script>
+
+</body>
+</html>
